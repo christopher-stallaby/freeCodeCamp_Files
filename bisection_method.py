@@ -33,10 +33,8 @@ Passed:4. You should set a default value for the tolerance and the maximum numbe
 Passed:5. Your square_root_bisection function should raise a ValueError with the message Square root of negative number is not defined in real numbers when the number passed to the function is negative.
 Passed:6. square_root_bisection(0) should return 0.
 Passed:7. square_root_bisection(0) should print The square root of 0 is 0.
-
-Failed:8. square_root_bisection(0.001, 1e-7, 50) should return a number between 0.03162267660168379 and 0.031622876601683794.
-Failed:9. square_root_bisection(0.001, 1e-7, 50) should print The square root of 0.001 is approximately X, where X is a number between 0.03162267660168379 and 0.031622876601683794.
-
+Passed:8. square_root_bisection(0.001, 1e-7, 50) should return a number between 0.03162267660168379 and 0.031622876601683794.
+Passed:9. square_root_bisection(0.001, 1e-7, 50) should print The square root of 0.001 is approximately X, where X is a number between 0.03162267660168379 and 0.031622876601683794.
 Passed:10. square_root_bisection(0.25, 1e-7, 50) should return a number between 0.4999999 and 0.5000001.
 Passed:11. square_root_bisection(0.25, 1e-7, 50) should print The square root of 0.25 is approximately X, where X is a number between 0.4999999 and 0.5000001.
 Passed:12. square_root_bisection(1) should return 1.
@@ -49,9 +47,8 @@ Passed:18. square_root_bisection(225, 1e-5, 100) should return a number between 
 Passed:19. square_root_bisection(225, 1e-5, 100) should print The square root of 225 is approximately X, where X is a number between 14.99999 and 15.00001.
 Passed:20. square_root_bisection(225, 1e-7, 100) should return a number between 14.9999999 and 15.0000001.
 Passed:21. square_root_bisection(225, 1e-7, 100) should print The square root of 225 is approximately X, where X is a number between 14.9999999 and 15.0000001.
-
-Failed:22. square_root_bisection(225, 1e-7, 10) should return None.
-Failed:23. square_root_bisection(225, 1e-7, 10) should print Failed to converge within 10 iterations.
+Passed:22. square_root_bisection(225, 1e-7, 10) should return None.
+Passed:23. square_root_bisection(225, 1e-7, 10) should print Failed to converge within 10 iterations.
 """
 
 def square_root_bisection(num, tolerance = 1e-3, iterations = 25):
@@ -66,18 +63,17 @@ def square_root_bisection(num, tolerance = 1e-3, iterations = 25):
     root = None
 
     for _ in range(iterations):
-        root = (lo + hi) / 2
-        if abs(root * root - num) < tolerance:
+        if hi - lo < tolerance:
             break
-        elif root * root < num: 
+        root = (lo + hi) / 2
+        if root * root < num:
             lo = root
         else:
             hi = root
     else:
-        print(f"Failed to converge within {iterations} iterations.")
-        return root
-
-    
-
+        print(f"Failed to converge within {iterations} iterations")
+        return None
+   
+    root = (lo + hi) / 2
     print(f"The square root of {num} is approximately {root}")
     return root
