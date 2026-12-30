@@ -14,9 +14,11 @@ def binary_search(search_list, value):
             return path_to_target
         elif value > value_at_middle:
             low = mid + 1
+        else:
+            high = mid -1
         
 
-        break
+
     return []
 
 print(binary_search([1, 2, 3, 4, 5], 3))
