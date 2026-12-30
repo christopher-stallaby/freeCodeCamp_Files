@@ -1,7 +1,9 @@
 def binary_search(search_list, value):
     path_to_target = []
+
     low = 0
     high = len(search_list) - 1
 
     while low <= high:
-        mid = (high + low) // 2
+        mid = (low + high) // 2
+        value_at_middle = search_list[mid]
