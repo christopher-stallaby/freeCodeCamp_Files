@@ -15,3 +15,6 @@ def binary_search(search_list, value):
 
         break
     return []
+
+binary_search([1, 2, 3, 4, 5], 3)
+binary_search([1, 2,3, 4, 5, 9], 4)
