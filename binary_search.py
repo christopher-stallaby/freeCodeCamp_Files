@@ -4,4 +4,4 @@ def binary_search(search_list, value):
     high = len(search_list) - 1
 
     while low <= high:
-        pass
+        mid = (high + low) // 2
